@@ -93,7 +93,7 @@ Chỉ cần 3 lệnh, website tự cập nhật sau ~2 phút:
 
 ```bash
 git add .
-git commit -m "Mô tả ngắn thay đổi, ví dụ: them anh phong moi"
+git commit -m "them postal Code"
 git push
 ```
 

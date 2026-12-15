@@ -26,6 +26,7 @@ export const siteConfig = {
     city: "Tỉnh Gia Lai",
     country: "Việt Nam",
     full: "28 Nguyễn Huệ, Phường Quy Nhơn, Tỉnh Gia Lai",
+    postalCode: "55127",
   },
 
   // 👉 TODO: thay bằng toạ độ GPS chính xác của toà nhà (lấy từ Google Maps: chuột phải > "Toạ độ của bạn ở đây")

@@ -49,7 +49,12 @@ export function LodgingJsonLd() {
     checkinTime: "14:00",
     checkoutTime: "12:00",
     petsAllowed: siteConfig.policies.pets,
-    containsPlace: rooms.map(roomSchema),
+    containsPlace: rooms.map((r) => ({
+      "@type": "Apartment",
+      "@id": `${siteConfig.url}/can-ho/${r.slug}#apartment`,
+      name: r.name,
+      url: `${siteConfig.url}/can-ho/${r.slug}`,
+    })),
     description: siteConfig.description,
     url: siteConfig.url,
     telephone: siteConfig.contact.phoneHref,
@@ -60,6 +65,7 @@ export function LodgingJsonLd() {
       streetAddress: siteConfig.address.line1,
       addressLocality: siteConfig.address.ward,
       addressRegion: siteConfig.address.city,
+      postalCode: siteConfig.address.postalCode,
       addressCountry: "VN",
     },
     geo: {
