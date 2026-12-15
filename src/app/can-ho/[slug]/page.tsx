@@ -4,7 +4,7 @@ import Container from "@/components/Container";
 import PlaceholderImage from "@/components/PlaceholderImage";
 import MediaGrid from "@/components/MediaGrid";
 import Reveal from "@/components/Reveal";
-import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { BreadcrumbJsonLd, RoomJsonLd } from "@/components/JsonLd";
 import { getRoomBySlug, rooms } from "@/data/rooms";
 import { siteConfig } from "@/lib/site-config";
 import { buildMetadata } from "@/lib/seo";
@@ -45,6 +45,7 @@ export default async function RoomDetailPage({
 
   return (
     <>
+      <RoomJsonLd room={room} />
       <BreadcrumbJsonLd
         items={[
           { name: "Trang chủ", path: "/" },

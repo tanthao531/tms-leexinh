@@ -2,12 +2,9 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { rooms } from "@/data/rooms";
 
-/**
- * Next.js sẽ tự động tạo /sitemap.xml từ file này — giúp Google index
- * toàn bộ trang nhanh hơn. Khi thêm trang mới, nhớ thêm vào đây.
- */
+// Khi thêm trang mới, nhớ thêm đường dẫn vào đây.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
+  const paths = [
     "",
     "/can-ho",
     "/tien-ich",
@@ -15,19 +12,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/vi-tri",
     "/gioi-thieu",
     "/lien-he",
-  ].map((path) => ({
-    url: `${siteConfig.url}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.8,
-  }));
+    ...rooms.map((r) => `/can-ho/${r.slug}`),
+  ];
 
-  const roomRoutes = rooms.map((room) => ({
-    url: `${siteConfig.url}/can-ho/${room.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  return [...staticRoutes, ...roomRoutes];
+  // Không khai lastModified: ngày "giả" theo mỗi lần build khiến Google bỏ qua trường này.
+  return paths.map((path) => ({ url: `${siteConfig.url}${path}` }));
 }
